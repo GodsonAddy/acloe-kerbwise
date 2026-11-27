@@ -26,7 +26,6 @@ blueprint/
 # misc
 .DS_Store
 *.pem
-browser-log.txt
 
 # debug
 npm-debug.log*
