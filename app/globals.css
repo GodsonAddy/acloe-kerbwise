@@ -15,6 +15,8 @@
   --st-paid: #e3b341;
   --st-fulfilled: #3fb950;
   --st-cancelled: #8b98a5;
+  --st-on-hold: #f0883e;
+  --st-part-refunded: #a371f7;
 }
 
 @theme inline {
@@ -31,6 +33,8 @@
   --color-st-paid: var(--st-paid);
   --color-st-fulfilled: var(--st-fulfilled);
   --color-st-cancelled: var(--st-cancelled);
+  --color-st-on-hold: var(--st-on-hold);
+  --color-st-part-refunded: var(--st-part-refunded);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --animate-sheet-in: sheet-in 160ms ease-out;

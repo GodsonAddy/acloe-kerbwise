@@ -60,6 +60,10 @@ export default function OrderPanel({
 
   const fulfiable = canFulfill(order);
   const blockReason = fulfillBlockReason(order);
+  // itemCount counts lines; packers count units, so sum the quantities.
+  const unitCount =
+    (order.lines ?? []).reduce((n, l) => n + (l.qty ?? 0), 0) ||
+    order.itemCount;
 
   return (
     <>
@@ -98,7 +102,9 @@ export default function OrderPanel({
               {formatDateTime(order.createdAt)}
             </span>
           </div>
-          <p className="mt-2 text-lg font-medium">{order.customerName}</p>
+          <p className="mt-2 text-lg font-medium">
+            {order.customerName?.trim() || "Unnamed customer"}
+          </p>
 
           <section aria-labelledby="items-heading" className="mt-5">
             <h3
@@ -144,8 +150,7 @@ export default function OrderPanel({
                 ))}
                 <li className="flex items-baseline gap-3 py-2 font-semibold">
                   <span className="min-w-0 flex-1">
-                    Total · {order.itemCount} item
-                    {order.itemCount === 1 ? "" : "s"}
+                    Total · {unitCount} item{unitCount === 1 ? "" : "s"}
                   </span>
                   <span className="tabular-nums">
                     {formatMoney(order.total)}

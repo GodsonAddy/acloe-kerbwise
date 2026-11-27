@@ -25,10 +25,22 @@ const STATUSES = {
     classes:
       "border-[color-mix(in_srgb,var(--st-cancelled)_40%,transparent)] bg-[color-mix(in_srgb,var(--st-cancelled)_14%,transparent)] text-st-cancelled",
   },
+  on_hold: {
+    label: "On hold",
+    glyph: "◷",
+    classes:
+      "border-[color-mix(in_srgb,var(--st-on-hold)_40%,transparent)] bg-[color-mix(in_srgb,var(--st-on-hold)_14%,transparent)] text-st-on-hold",
+  },
+  part_refunded: {
+    label: "Part refunded",
+    glyph: "↩",
+    classes:
+      "border-[color-mix(in_srgb,var(--st-part-refunded)_40%,transparent)] bg-[color-mix(in_srgb,var(--st-part-refunded)_14%,transparent)] text-st-part-refunded",
+  },
 };
 
 export default function StatusBadge({ status, large = false }) {
-  const s = STATUSES[status] ?? {
+  const s = STATUSES[String(status ?? "").trim().toLowerCase()] ?? {
     label: status,
     glyph: "•",
     classes: "border-border bg-surface-2 text-muted",

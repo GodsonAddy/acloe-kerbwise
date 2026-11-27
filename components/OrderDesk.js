@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { parseAsInteger, parseAsString, useQueryState } from "nuqs";
 import { fetchOrder, fetchOrders, fulfillOrder } from "@/lib/orders-api";
+import { formatDateTime } from "@/lib/format";
 import { buildOrdersQuery, PAGE_SIZE } from "@/lib/orders-query";
 import { canFulfill, pickScanTarget } from "@/lib/order-rules";
 import OrderList from "./OrderList";
@@ -22,6 +23,8 @@ const STATUS_OPTIONS = [
   ["paid", "Paid"],
   ["fulfilled", "Fulfilled"],
   ["cancelled", "Cancelled"],
+  ["on_hold", "On hold"],
+  ["part_refunded", "Part refunded"],
 ];
 const POLL_MS = 15000;
 const REFRESH_MSG =
@@ -266,11 +269,11 @@ export default function OrderDesk() {
       }
       const rows = all.map((o) => ({
         Order: o.number,
-        Customer: o.customerName,
-        Status: o.status,
+        Customer: o.customerName || "Unnamed customer",
+        Status: String(o.status ?? "").trim(),
         Items: o.itemCount,
         Total: o.total,
-        Date: o.createdAt,
+        Date: formatDateTime(o.createdAt),
       }));
       const ws = XLSX.utils.json_to_sheet(rows);
       const wb = XLSX.utils.book_new();
