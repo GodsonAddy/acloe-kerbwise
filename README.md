@@ -57,8 +57,8 @@ key never ships in the client bundle.
 
 - **No phone numbers on screen.** They are personal data for the owner and
   customer care, not for the packing floor. The desk never renders them.
-- **Dark-first theme** for the dim packing room, with an automatic light
-  variant when the OS prefers light. Statuses use a text label plus a
+- **Always dark.** The packing room is dim, so the desk is dark-mode only;
+  it does not follow the OS light theme. Statuses use a text label plus a
   distinct glyph, with colour only as reinforcement (one packer is colour
   blind).
 - **Absolute dates** ("26 Nov, 11:38"), never relative, because some packer

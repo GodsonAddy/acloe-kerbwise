@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import OrderDesk from "@/components/OrderDesk";
 
 export default function Home() {
@@ -14,7 +15,9 @@ export default function Home() {
           Fern &amp; Thistle · Hackney
         </p>
       </header>
-      <OrderDesk />
+      <Suspense>
+        <OrderDesk />
+      </Suspense>
     </main>
   );
 }
